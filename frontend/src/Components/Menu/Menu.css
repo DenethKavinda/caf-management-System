@@ -1,0 +1,191 @@
+.menu-container {
+  width: 100%;
+  min-height: 100vh;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 80px; /* space for nav */
+  color: #fff;
+  position: relative;
+}
+
+/* ✅ dark overlay for readability */
+.menu-container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 0;
+}
+
+.menu-content {
+  width: 90%;
+  max-width: 1200px;
+  text-align: center;
+  padding: 30px 20px;
+  border-radius: 15px;
+  position: relative;
+  z-index: 1;
+}
+
+.menu-content h1 {
+  font-size: 3rem;
+  margin-bottom: 40px;
+  color: #ffeb3b;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+/* Category */
+.menu-category {
+  margin-bottom: 50px;
+}
+
+.menu-category h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: #ffeb3b;
+  border-bottom: 2px solid #ffeb3b;
+  display: inline-block;
+  padding-bottom: 5px;
+}
+
+/* Items grid */
+.menu-items {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+}
+
+/* Item card */
+.menu-item-card {
+  background-color: rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 15px;
+  width: 200px;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+  text-align: center;
+  backdrop-filter: blur(5px);
+}
+
+.menu-item-card:hover {
+  transform: translateY(-8px);
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+.menu-item-card img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.menu-item-card h3 {
+  margin: 8px 0;
+  color: #fff;
+  font-size: 1.1rem;
+}
+
+.menu-item-card p {
+  color: #ffeb3b;
+  font-weight: bold;
+  margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .menu-items {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .menu-item-card {
+    width: 90%;
+  }
+
+  .menu-category h2 {
+    font-size: 1.7rem;
+  }
+
+  .menu-content h1 {
+    font-size: 2.2rem;
+  }
+}
+
+/* Toolbox styling - modern version */
+.menu-toolbox {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin: 20px auto;
+  flex-wrap: wrap;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 15px 25px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3); /* subtle shadow */
+  z-index: 10;
+  position: relative;
+  transition: transform 0.2s ease;
+}
+
+.menu-toolbox:hover {
+  transform: translateY(-2px);
+}
+
+/* Inputs & Selects */
+.menu-toolbox input,
+.menu-toolbox select {
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* Input hover & focus */
+.menu-toolbox input:hover,
+.menu-toolbox select:hover,
+.menu-toolbox input:focus,
+.menu-toolbox select:focus {
+  border-color: #ffeb3b;
+  box-shadow: 0 4px 12px rgba(255, 235, 59, 0.3);
+}
+
+/* Input width */
+.menu-toolbox input {
+  width: 220px;
+}
+
+/* Select width */
+.menu-toolbox select {
+  width: 160px;
+}
+
+/* Add a little placeholder styling */
+.menu-toolbox input::placeholder {
+  color: #999;
+  font-style: italic;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .menu-toolbox {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .menu-toolbox input,
+  .menu-toolbox select {
+    width: 90%;
+  }
+}

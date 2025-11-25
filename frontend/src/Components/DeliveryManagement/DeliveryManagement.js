@@ -1,0 +1,287 @@
+import React, { useEffect, useState } from "react";
+import axios from "axios";
+import jsPDF from "jspdf";
+import autoTable from "jspdf-autotable";
+import "./DeliveryManagement.css"; // Updated CSS file
+
+function DeliveryManagement() {
+  const [activeTab, setActiveTab] = useState("orders"); // orders | drivers
+  const [orders, setOrders] = useState([]);
+  const [searchOrders, setSearchOrders] = useState("");
+  const [drivers, setDrivers] = useState([]);
+  const [searchDrivers, setSearchDrivers] = useState("");
+  const [driverForm, setDriverForm] = useState({
+    name: "",
+    contactNumber: "",
+    email: "",
+    vehicleType: "",
+    vehicleNumber: "",
+  });
+  const [editDriverId, setEditDriverId] = useState(null);
+
+  // Load Orders or Drivers
+  useEffect(() => {
+    if (activeTab === "orders") fetchOrders();
+    else fetchDrivers();
+  }, [activeTab]);
+
+  const fetchOrders = async () => {
+    try {
+      const res = await axios.get("http://localhost:5000/api/deliveries/orders");
+      setOrders(res.data);
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  const handleAccept = async (id) => {
+    try {
+      await axios.post(`http://localhost:5000/api/deliveries/accept/${id}`);
+      fetchOrders();
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  const handleReject = async (id) => {
+    try {
+      await axios.post(`http://localhost:5000/api/deliveries/reject/${id}`);
+      fetchOrders();
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  const fetchDrivers = async () => {
+    try {
+      const res = await axios.get("http://localhost:5000/api/drivers");
+      setDrivers(res.data);
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  const handleDriverFormChange = e => {
+    setDriverForm({ ...driverForm, [e.target.name]: e.target.value });
+  };
+
+  const handleAddOrUpdateDriver = async e => {
+    e.preventDefault();
+    try {
+      if (editDriverId) {
+        await axios.put(`http://localhost:5000/api/drivers/${editDriverId}`, driverForm);
+      } else {
+        await axios.post("http://localhost:5000/api/drivers", driverForm);
+      }
+      setDriverForm({ name: "", contactNumber: "", email: "", vehicleType: "", vehicleNumber: "" });
+      setEditDriverId(null);
+      fetchDrivers();
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  const handleEditDriver = driver => {
+    setDriverForm({
+      name: driver.name,
+      contactNumber: driver.contactNumber,
+      email: driver.email,
+      vehicleType: driver.vehicleType,
+      vehicleNumber: driver.vehicleNumber
+    });
+    setEditDriverId(driver._id);
+  };
+
+  const handleDeleteDriver = async id => {
+    if (window.confirm("Are you sure you want to delete this driver?")) {
+      try {
+        await axios.delete(`http://localhost:5000/api/drivers/${id}`);
+        fetchDrivers();
+      } catch (err) {
+        console.error(err);
+      }
+    }
+  };
+
+  const filteredOrders = orders.filter(o =>
+    o.orderNumber.toLowerCase().includes(searchOrders.toLowerCase())
+  );
+
+  const filteredDrivers = drivers.filter(d =>
+    d.name.toLowerCase().includes(searchDrivers.toLowerCase())
+  );
+
+  const generatePDF = () => {
+    const doc = new jsPDF();
+    doc.setFontSize(22);
+    doc.setFont("helvetica", "bold");
+    doc.setTextColor(23, 162, 184);
+    doc.text("SmartCafe", 105, 20, { align: "center" });
+
+    doc.setFontSize(14);
+    doc.setFont("helvetica", "normal");
+    doc.setTextColor(0, 0, 0);
+    doc.text(`${activeTab === "orders" ? "Delivery Orders" : "Drivers"} Report`, 105, 30, { align: "center" });
+
+    let tableColumn = [];
+    let tableRows = [];
+
+    if (activeTab === "orders") {
+      tableColumn = ["Order #", "Delivery #", "Province", "City", "Village", "Total Amount", "Status"];
+      tableRows = orders.map(o => [
+        o.orderNumber,
+        o.deliveryNumber || "-",
+        o.address?.province || "-",
+        o.address?.city || "-",
+        o.address?.village || "-",
+        `Rs. ${o.totalAmount}`,
+        o.status
+      ]);
+    } else {
+      tableColumn = ["Name", "Contact Number", "Email", "Vehicle Type", "Vehicle Number"];
+      tableRows = drivers.map(d => [
+        d.name,
+        d.contactNumber,
+        d.email,
+        d.vehicleType,
+        d.vehicleNumber
+      ]);
+    }
+
+    autoTable(doc, {
+      head: [tableColumn],
+      body: tableRows,
+      startY: 40,
+      headStyles: { fillColor: [23, 162, 184], textColor: 255, fontStyle: "bold" },
+      alternateRowStyles: { fillColor: [240, 248, 255] },
+      styles: { fontSize: 10, cellPadding: 3 },
+    });
+
+    const pageHeight = doc.internal.pageSize.height;
+    doc.setDrawColor(200, 200, 200);
+    doc.setLineWidth(0.5);
+    doc.line(14, pageHeight - 25, 196, pageHeight - 25);
+
+    doc.setFontSize(10);
+    doc.setTextColor(100);
+    doc.setFont("helvetica", "italic");
+    doc.text("Generated by SmartCafe Admin Panel", 105, pageHeight - 15, { align: "center" });
+
+    doc.save(`${activeTab === "orders" ? "delivery_orders_report" : "drivers_report"}.pdf`);
+  };
+
+  return (
+    <div className="dc-container">
+      <aside className="dc-sidebar">
+        <h2>SmartCafe Delivery & Drivers</h2>
+        <button className={activeTab === "orders" ? "dc-active" : ""} onClick={() => setActiveTab("orders")}>Orders</button>
+        <button className={activeTab === "drivers" ? "dc-active" : ""} onClick={() => setActiveTab("drivers")}>Drivers</button>
+      </aside>
+
+      <main className="dc-main">
+        <div className="dc-header">
+          <h1>{activeTab === "orders" ? "📦 Delivery Management" : "🚗 Driver Management"}</h1>
+          <button className="dc-export-btn" onClick={generatePDF}>📄 Generate PDF</button>
+        </div>
+
+        {activeTab === "orders" && (
+          <div className="dc-orders-section">
+            <input
+              type="text"
+              placeholder="Search by Order #"
+              value={searchOrders}
+              onChange={e => setSearchOrders(e.target.value)}
+              className="dc-search-input"
+            />
+            <table className="dc-table">
+              <thead>
+                <tr>
+                  <th>Order #</th>
+                  <th>Province</th>
+                  <th>City</th>
+                  <th>Village</th>
+                  <th>Total Amount</th>
+                  <th>Delivery #</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {filteredOrders.map(order => (
+                  <tr key={order._id}>
+                    <td>{order.orderNumber}</td>
+                    <td>{order.address?.province || "-"}</td>
+                    <td>{order.address?.city || "-"}</td>
+                    <td>{order.address?.village || "-"}</td>
+                    <td>Rs. {order.totalAmount}</td>
+                    <td>{order.deliveryNumber || "-"}</td>
+                    <td>{order.status}</td>
+                    <td>
+                      {order.status === "Pending" ? (
+                        <>
+                          <button onClick={() => handleAccept(order._id)}>Accept</button>
+                          <button onClick={() => handleReject(order._id)}>Reject</button>
+                        </>
+                      ) : <span>Processed</span>}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+
+        {activeTab === "drivers" && (
+          <div className="dc-drivers-section">
+            <form className="dc-driver-form" onSubmit={handleAddOrUpdateDriver}>
+              <input type="text" name="name" placeholder="Name" value={driverForm.name} onChange={handleDriverFormChange} required />
+              <input type="text" name="contactNumber" placeholder="Contact Number" value={driverForm.contactNumber} onChange={handleDriverFormChange} required />
+              <input type="email" name="email" placeholder="Email" value={driverForm.email} onChange={handleDriverFormChange} required />
+              <input type="text" name="vehicleType" placeholder="Vehicle Type" value={driverForm.vehicleType} onChange={handleDriverFormChange} required />
+              <input type="text" name="vehicleNumber" placeholder="Vehicle Number" value={driverForm.vehicleNumber} onChange={handleDriverFormChange} required />
+              <button type="submit">{editDriverId ? "Update Driver" : "Add Driver"}</button>
+            </form>
+
+            <input
+              type="text"
+              placeholder="Search by Name"
+              value={searchDrivers}
+              onChange={e => setSearchDrivers(e.target.value)}
+              className="dc-search-input"
+            />
+
+            <table className="dc-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Contact Number</th>
+                  <th>Email</th>
+                  <th>Vehicle Type</th>
+                  <th>Vehicle Number</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {filteredDrivers.map(driver => (
+                  <tr key={driver._id}>
+                    <td>{driver.name}</td>
+                    <td>{driver.contactNumber}</td>
+                    <td>{driver.email}</td>
+                    <td>{driver.vehicleType}</td>
+                    <td>{driver.vehicleNumber}</td>
+                    <td>
+                      <button onClick={() => handleEditDriver(driver)}>Edit</button>
+                      <button onClick={() => handleDeleteDriver(driver._id)}>Delete</button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </main>
+    </div>
+  );
+}
+
+export default DeliveryManagement;

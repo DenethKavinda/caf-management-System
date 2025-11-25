@@ -1,0 +1,47 @@
+/* Navigation container */
+.navigation {
+  width: 100%;
+  padding: 15px 30px;
+  position: fixed; /* stay on top */
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  background-color: rgba(0, 0, 0, 0.5); /* semi-transparent for overlay effect */
+  backdrop-filter: blur(5px); /* nice blur behind nav */
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+/* Navigation list */
+.nav-list {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 25px;
+}
+
+/* Navigation links */
+.nav-item a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: 600;
+  padding: 8px 15px;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+}
+
+/* Hover effect */
+.nav-item a:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #ffeb3b; /* highlight color */
+}
+
+/* Responsive: stack vertically on small screens */
+@media (max-width: 768px) {
+  .nav-list {
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+  }
+}

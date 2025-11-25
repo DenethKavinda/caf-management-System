@@ -1,0 +1,221 @@
+/* Fullscreen Background */
+.dashboard {
+  min-height: 100vh;
+  background: url("../../assets/Home.jpg") no-repeat center center/cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Dark Mode */
+.dashboard.dark {
+  background: #121212;
+  color: #f5f5f5;
+}
+
+/* Dark Mode Toggle */
+.dark-mode-toggle {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  background: #333;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  z-index: 1000;
+}
+.dark-mode-toggle:hover {
+  opacity: 0.85;
+}
+
+/* Logout Button */
+.logout-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #dc3545;
+  color: #fff;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 1000;
+  transition: all 0.3s ease;
+}
+.logout-btn:hover {
+  background: #c82333;
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+
+/* Menu Buttons */
+.menu-buttons {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+.dashboard.dark .menu-buttons {
+  background: rgba(0, 0, 0, 0.75);
+}
+
+.title {
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 25px;
+  color: #333;
+}
+.dashboard.dark .title {
+  color: #f5f5f5;
+}
+
+.buttons-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+/* Buttons as Links */
+.btn {
+  text-decoration: none;
+  display: inline-block;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #fff;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Button Colors */
+.btn.menu { background: #007bff; }
+.btn.inventory { background: #28a745; }
+.btn.order { background: #ffc107; color: #333; }
+.btn.user { background: #6f42c1; }
+.btn.table { background: #17a2b8; }
+.btn.delivery { background: #dc3545; }
+.btn.inquiry { background: #20c997; }
+.btn.feedback { background: #fd7e14; }
+.btn.payment { background: #ff69b4; color: #fff; }
+
+/* Hover Effect */
+.btn:hover {
+  transform: scale(1.05);
+  opacity: 0.85;
+}
+.btn.payment:hover {
+  background: #ff85c1;
+}
+
+/* Calendar fixed above time & date */
+.calendar-box-fixed {
+  position: absolute;
+  bottom: 110px; /* slightly above time-date box */
+  left: 20px;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 10px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  z-index: 500;
+}
+.dashboard.dark .calendar-box-fixed {
+  background: rgba(30, 30, 30, 0.9);
+}
+
+/* Time & Date */
+.time-date-box {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  background: rgba(255,255,255,0.9);
+  padding: 12px 18px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+.dashboard.dark .time-date-box {
+  background: rgba(30,30,30,0.9);
+}
+
+.time {
+  font-size: 20px;
+  font-weight: bold;
+  color: #007bff;
+}
+.dashboard.dark .time {
+  color: #1e90ff;
+}
+
+.date {
+  font-size: 14px;
+  color: #555;
+}
+.dashboard.dark .date {
+  color: #ccc;
+}
+
+/* Popup Overlay */
+.dashboard .popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3000;
+}
+
+/* Popup Box */
+.dashboard .popup-box {
+  background: #ffffff;
+  padding: 35px 30px;
+  border-radius: 14px;
+  text-align: center;
+  max-width: 420px;
+  width: 90%;
+  box-shadow: 0px 6px 24px rgba(0,0,0,0.25);
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Popup Message */
+.dashboard .popup-box h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #222;
+}
+
+/* Optional OK Button */
+.dashboard .popup-btn {
+  margin-top: 22px;
+  background: #4caf50;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.dashboard .popup-btn:hover {
+  background: #45a049;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.85); }
+  to { opacity: 1; transform: scale(1); }
+}

@@ -1,0 +1,46 @@
+.receipt-page-container {
+  min-height: 100vh;
+  background-color: #fdf6f0;
+  padding: 20px;
+  font-family: "Poppins", sans-serif;
+}
+
+.receipt-content-container {
+  max-width: 800px;
+  margin: auto;
+  background: #fff;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.receipt-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+}
+
+.receipt-table th,
+.receipt-table td {
+  border: 1px solid #ccc;
+  padding: 10px;
+  text-align: center;
+}
+
+.receipt-table th {
+  background-color: #f0c040;
+  color: #fff;
+}
+
+.receipt-pdf-btn {
+  background-color: #4caf50;
+  color: #fff;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.receipt-pdf-btn:hover {
+  background-color: #45a049;
+}

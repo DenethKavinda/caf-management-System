@@ -1,0 +1,131 @@
+/* Background styling */
+.login-page-bg {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  position: relative;
+}
+
+/* Card box */
+.login-card {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  padding: 40px;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+  width: 360px;
+  text-align: center;
+  animation: fadeIn 0.6s ease-in-out;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.login-title {
+  margin-bottom: 20px;
+  font-size: 28px;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.login-form-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.login-label {
+  text-align: left;
+  font-size: 14px;
+  font-weight: 500;
+  color: #f1f1f1;
+}
+
+.login-input {
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  outline: none;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.login-input:focus {
+  background: #fff;
+  box-shadow: 0 0 6px rgba(0, 123, 255, 0.6);
+}
+
+.login-btn {
+  margin-top: 10px;
+  background: linear-gradient(135deg, #007bff, #00c6ff);
+  border: none;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  padding: 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.3s;
+}
+
+.login-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0, 123, 255, 0.4);
+}
+
+.login-links {
+  margin-top: 10px;
+  text-align: center;
+}
+
+.login-links a {
+  font-size: 14px;
+  color: #ffdd57;
+  text-decoration: none;
+}
+
+.login-links a:hover {
+  text-decoration: underline;
+  color: #ffd000;
+}
+
+/* Fade animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Popup message (center screen) */
+.popup-message {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 25px 40px;
+  border-radius: 12px;
+  color: white;
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+  z-index: 9999;
+  opacity: 0;
+  animation: popupFade 0.3s forwards;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+.popup-message.success {
+  background: linear-gradient(135deg, #28a745, #56d364);
+}
+
+.popup-message.error {
+  background: linear-gradient(135deg, #e53935, #ff6f61);
+}
+
+@keyframes popupFade {
+  from { opacity: 0; transform: translate(-50%, -55%); }
+  to { opacity: 1; transform: translate(-50%, -50%); }
+}
